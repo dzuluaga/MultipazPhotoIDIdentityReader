@@ -51,6 +51,7 @@ import org.multipaz.claim.MdocClaim
 import org.multipaz.compose.decodeImage
 import org.multipaz.documenttype.DocumentTypeRepository
 import org.multipaz.documenttype.knowntypes.DrivingLicense
+import org.multipaz.documenttype.knowntypes.LoyaltyID
 import org.multipaz.documenttype.knowntypes.PhotoID
 import org.multipaz.mdoc.response.DeviceResponseParser
 import org.multipaz.trustmanagement.TrustManager
@@ -409,7 +410,8 @@ private fun ShowAgeOver(
 
     // val portraitBitmap = remember { getPortraitBitmapPhotoId(document) }
 
-    val mdlNameSpace = document.namespaces.find { it.name == DrivingLicense.MDL_NAMESPACE }
+//    val mdlNameSpace = document.namespaces.find { it.name == DrivingLicense.MDL_NAMESPACE }
+    val mdlNameSpace = document.namespaces.find { it.name == LoyaltyID.LOYALTY_ID_NAMESPACE }
 
     //val mdlNameSpace = document.namespaces.find { it.name == PhotoID.ISO_23220_2_NAMESPACE }
 
@@ -661,10 +663,10 @@ private fun getPortraitBitmap(document: MdocDocument): ImageBitmap? {
 }
 
 private fun getPortraitBitmapPhotoId(document: MdocDocument): ImageBitmap? {
-    if (document.docType != PhotoID.PHOTO_ID_DOCTYPE) {
+    if (document.docType != LoyaltyID.LOYALTY_ID_DOCTYPE) {
         return null
     }
-    val photoIDNamespace = document.namespaces.find { it.name == PhotoID.ISO_23220_2_NAMESPACE }
+    val photoIDNamespace = document.namespaces.find { it.name == LoyaltyID.LOYALTY_ID_NAMESPACE }
     if (photoIDNamespace == null) {
         return null
     }

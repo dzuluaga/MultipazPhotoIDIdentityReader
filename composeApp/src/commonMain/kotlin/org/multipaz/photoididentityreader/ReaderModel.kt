@@ -179,7 +179,7 @@ class ReaderModel {
         check(_state.value == State.WAITING_FOR_START)
         _scope = scope
         _state.value = State.CONNECTING
-        println("Starting...")
+        Logger.d(TAG, "Starting reader flow...")
         _scope!!.launch {
             val (result, error) = try {
                 Pair(
@@ -194,7 +194,7 @@ class ReaderModel {
                 Logger.w(TAG, "Error doing reader flow", e)
                 Pair(null, e)
             }
-            println("Setting state to COMPLETED")
+            Logger.d(TAG, "Setting state to COMPLETED")
             _result = result
             _error = error
             deviceEngagement = null
@@ -220,7 +220,7 @@ class ReaderModel {
         handover: DataItem,
         existingTransport: MdocTransport?
     ): ReaderModelResult {
-        println("In doReaderFlow()")
+        Logger.d(TAG, "In doReaderFlow()")
 
         val timeOfEngagementReceived = Clock.System.now()
 
@@ -264,7 +264,8 @@ class ReaderModel {
             encodedSessionTranscript.toByteArray(),
         )
 
-        println("OK, with transport: $transport")
+        Logger.d(TAG, "Transport type: ${transport::class.simpleName}")
+        Logger.d(TAG, "Connection method: ${transport.connectionMethod}")
         val connectionMethod = transport.connectionMethod
         try {
             transport.open(deviceEngagement!!.eSenderKey)
