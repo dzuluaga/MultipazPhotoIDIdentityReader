@@ -56,8 +56,11 @@ import org.multipaz.documenttype.knowntypes.PhotoID
 import org.multipaz.mdoc.response.DeviceResponseParser
 import org.multipaz.trustmanagement.TrustManager
 import org.multipaz.trustmanagement.TrustPoint
+import org.multipaz.util.Logger
 import kotlin.time.Clock
 import kotlin.time.Instant
+
+private const val TAG = "ShowResultsScreen"
 
 @Composable
 fun ShowResultsScreen(
@@ -663,17 +666,37 @@ private fun getPortraitBitmap(document: MdocDocument): ImageBitmap? {
 }
 
 private fun getPortraitBitmapPhotoId(document: MdocDocument): ImageBitmap? {
+    Logger.i(TAG, "getPortraitBitmapPhotoId - Document type: ${document.docType}")
+    Logger.i(TAG, "getPortraitBitmapPhotoId - Number of namespaces: ${document.namespaces.size}")
+    
+    // Log all namespaces and their data elements
+    for (namespace in document.namespaces) {
+        Logger.i(TAG, "getPortraitBitmapPhotoId - Namespace: ${namespace.name}")
+        Logger.i(TAG, "getPortraitBitmapPhotoId - Number of data elements in ${namespace.name}: ${namespace.dataElements.size}")
+        
+        for ((dataElementName, dataElement) in namespace.dataElements) {
+            Logger.i(TAG, "getPortraitBitmapPhotoId - Data element: $dataElementName")
+            Logger.i(TAG, "getPortraitBitmapPhotoId - Display name: ${dataElement.displayName}")
+            Logger.i(TAG, "getPortraitBitmapPhotoId - Value type: ${dataElement.value::class.simpleName}")
+            Logger.i(TAG, "getPortraitBitmapPhotoId - Value: ${dataElement.value}")
+        }
+    }
+    
     if (document.docType != LoyaltyID.LOYALTY_ID_DOCTYPE) {
+        Logger.i(TAG, "getPortraitBitmapPhotoId - Document type mismatch, expected: ${LoyaltyID.LOYALTY_ID_DOCTYPE}")
         return null
     }
     val photoIDNamespace = document.namespaces.find { it.name == LoyaltyID.LOYALTY_ID_NAMESPACE }
     if (photoIDNamespace == null) {
+        Logger.i(TAG, "getPortraitBitmapPhotoId - PhotoID namespace not found, expected: ${LoyaltyID.LOYALTY_ID_NAMESPACE}")
         return null
     }
     val portraitClaim = photoIDNamespace.dataElements["portrait"]
     if (portraitClaim == null) {
+        Logger.i(TAG, "getPortraitBitmapPhotoId - Portrait claim not found")
         return null
     }
+    Logger.i(TAG, "getPortraitBitmapPhotoId - Found portrait claim, decoding image")
     return decodeImage(portraitClaim.value.asBstr)
 }
 
