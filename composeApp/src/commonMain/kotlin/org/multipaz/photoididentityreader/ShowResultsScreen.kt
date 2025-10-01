@@ -391,12 +391,12 @@ private fun ShowResultsScreenSuccess(
                 )
             }
 
-                ReaderQuery.PHOTO_ID -> {
-                    ShowIdentification(
-                        document = document,
-                        onShowDetailedResults = onShowDetailedResults
-                    )
-                }
+//                ReaderQuery.PHOTO_ID -> {
+//                    ShowIdentification(
+//                        document = document,
+//                        onShowDetailedResults = onShowDetailedResults
+//                    )
+//                }
 
             }
         }

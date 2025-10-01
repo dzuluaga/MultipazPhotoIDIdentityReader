@@ -41,10 +41,10 @@ enum class ReaderQuery(
         icon = Icons.Filled.Person,
         displayName = "Valid Membership Card",
     ),
-    PHOTO_ID(
-        icon = Icons.Filled.Person,
-        displayName = "All Membership Card Data",
-    ),
+//    PHOTO_ID(
+//        icon = Icons.Filled.Person,
+//        displayName = "All Membership Card Data",
+//    ),
 
     ;
 
@@ -169,30 +169,30 @@ suspend fun generateEncodedDeviceRequest(
             photoIdNs.put("age_over_21", intentToRetain)
         }
 
-        ReaderQuery.PHOTO_ID -> {
-            // Use PhotoID namespace instead of mDL namespace
-            val photoIdNs = itemsToRequest.getOrPut(PhotoID.PHOTO_ID_NAMESPACE) { mutableMapOf() }
-            // photoIdNs.put("portrait", intentToRetain)
-            photoIdNs.put("person_id", intentToRetain)
-            photoIdNs.put("given_name", intentToRetain)
-            photoIdNs.put("family_name", intentToRetain)
-            photoIdNs.put("birth_date", intentToRetain)
-            photoIdNs.put("birth_place", intentToRetain)
-            photoIdNs.put("sex", intentToRetain)
-            photoIdNs.put("resident_address", intentToRetain)
-            photoIdNs.put("resident_city", intentToRetain)
-            photoIdNs.put("resident_state", intentToRetain)
-            photoIdNs.put("resident_postal_code", intentToRetain)
-            photoIdNs.put("resident_country", intentToRetain)
-            photoIdNs.put("issuing_authority", intentToRetain)
-            photoIdNs.put("document_number", intentToRetain)
-            photoIdNs.put("issue_date", intentToRetain)
-            photoIdNs.put("expiry_date", intentToRetain)
-            photoIdNs.put("age_over_18", intentToRetain)
-            photoIdNs.put("age_over_21", intentToRetain)
-            val photoIdIso232202Ns = itemsToRequest.getOrPut(PhotoID.ISO_23220_2_NAMESPACE) { mutableMapOf() }
-            photoIdIso232202Ns.put("portrait", intentToRetain)
-        }
+//        ReaderQuery.PHOTO_ID -> {
+//            // Use PhotoID namespace instead of mDL namespace
+//            val photoIdNs = itemsToRequest.getOrPut(PhotoID.PHOTO_ID_NAMESPACE) { mutableMapOf() }
+//            // photoIdNs.put("portrait", intentToRetain)
+//            photoIdNs.put("person_id", intentToRetain)
+//            photoIdNs.put("given_name", intentToRetain)
+//            photoIdNs.put("family_name", intentToRetain)
+//            photoIdNs.put("birth_date", intentToRetain)
+//            photoIdNs.put("birth_place", intentToRetain)
+//            photoIdNs.put("sex", intentToRetain)
+//            photoIdNs.put("resident_address", intentToRetain)
+//            photoIdNs.put("resident_city", intentToRetain)
+//            photoIdNs.put("resident_state", intentToRetain)
+//            photoIdNs.put("resident_postal_code", intentToRetain)
+//            photoIdNs.put("resident_country", intentToRetain)
+//            photoIdNs.put("issuing_authority", intentToRetain)
+//            photoIdNs.put("document_number", intentToRetain)
+//            photoIdNs.put("issue_date", intentToRetain)
+//            photoIdNs.put("expiry_date", intentToRetain)
+//            photoIdNs.put("age_over_18", intentToRetain)
+//            photoIdNs.put("age_over_21", intentToRetain)
+//            val photoIdIso232202Ns = itemsToRequest.getOrPut(PhotoID.ISO_23220_2_NAMESPACE) { mutableMapOf() }
+//            photoIdIso232202Ns.put("portrait", intentToRetain)
+//        }
     }
     // val docType = DrivingLicense.MDL_DOCTYPE
 //    val docType = PhotoID.PHOTO_ID_DOCTYPE
